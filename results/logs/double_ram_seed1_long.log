@@ -1,0 +1,47 @@
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[double_ram_seed1_long] decision 50000/1750000  test score 11.4  loss 0.0516  Q 1.83  eps 0.717  1119 decisions/s
+[double_ram_seed1_long] decision 100000/1750000  test score 10.8  loss 0.1133  Q 4.52  eps 0.434  755 decisions/s
+[double_ram_seed1_long] decision 150000/1750000  test score 12.8  loss 0.0968  Q 4.69  eps 0.151  820 decisions/s
+[double_ram_seed1_long] decision 200000/1750000  test score 11.6  loss 0.0754  Q 4.32  eps 0.010  843 decisions/s
+[double_ram_seed1_long] decision 250000/1750000  test score 14.8  loss 0.0726  Q 3.94  eps 0.010  789 decisions/s
+[double_ram_seed1_long] decision 300000/1750000  test score 11.2  loss 0.0573  Q 3.38  eps 0.010  739 decisions/s
+[double_ram_seed1_long] decision 350000/1750000  test score 15.2  loss 0.0518  Q 3.07  eps 0.010  689 decisions/s
+[double_ram_seed1_long] decision 400000/1750000  test score 13.4  loss 0.0382  Q 2.87  eps 0.010  711 decisions/s
+[double_ram_seed1_long] decision 450000/1750000  test score 12.6  loss 0.0259  Q 2.38  eps 0.010  694 decisions/s
+[double_ram_seed1_long] decision 500000/1750000  test score 11.0  loss 0.0245  Q 2.33  eps 0.010  664 decisions/s
+[double_ram_seed1_long] decision 550000/1750000  test score 15.6  loss 0.0198  Q 2.17  eps 0.010  670 decisions/s
+[double_ram_seed1_long] decision 600000/1750000  test score 17.6  loss 0.0188  Q 1.93  eps 0.010  702 decisions/s
+[double_ram_seed1_long] decision 650000/1750000  test score 21.0  loss 0.0239  Q 2.25  eps 0.010  694 decisions/s
+[double_ram_seed1_long] decision 700000/1750000  test score 13.8  loss 0.0242  Q 2.89  eps 0.010  644 decisions/s
+[double_ram_seed1_long] decision 750000/1750000  test score 21.0  loss 0.0251  Q 3.11  eps 0.010  696 decisions/s
+[double_ram_seed1_long] decision 800000/1750000  test score 22.4  loss 0.0249  Q 3.28  eps 0.010  698 decisions/s
+[double_ram_seed1_long] decision 850000/1750000  test score 20.4  loss 0.0305  Q 3.66  eps 0.010  685 decisions/s
+[double_ram_seed1_long] decision 900000/1750000  test score 19.6  loss 0.0252  Q 3.46  eps 0.010  659 decisions/s
+[double_ram_seed1_long] decision 950000/1750000  test score 22.6  loss 0.0251  Q 3.38  eps 0.010  634 decisions/s
+[double_ram_seed1_long] decision 1000000/1750000  test score 20.8  loss 0.0238  Q 3.28  eps 0.010  610 decisions/s
+[double_ram_seed1_long] decision 1050000/1750000  test score 19.6  loss 0.0237  Q 3.40  eps 0.010  641 decisions/s
+[double_ram_seed1_long] decision 1100000/1750000  test score 20.0  loss 0.0295  Q 3.61  eps 0.010  645 decisions/s
+[double_ram_seed1_long] decision 1150000/1750000  test score 18.8  loss 0.0327  Q 3.88  eps 0.010  656 decisions/s
+[double_ram_seed1_long] decision 1200000/1750000  test score 22.2  loss 0.0297  Q 3.81  eps 0.010  683 decisions/s
+[double_ram_seed1_long] decision 1250000/1750000  test score 24.2  loss 0.0271  Q 3.89  eps 0.010  670 decisions/s
+[double_ram_seed1_long] decision 1300000/1750000  test score 18.2  loss 0.0297  Q 3.90  eps 0.010  653 decisions/s
+[double_ram_seed1_long] decision 1350000/1750000  test score 24.0  loss 0.0322  Q 4.16  eps 0.010  645 decisions/s
+[double_ram_seed1_long] decision 1400000/1750000  test score 23.0  loss 0.0302  Q 4.06  eps 0.010  629 decisions/s
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[double_ram_seed1_long] resuming from decision 1400000
+[double_ram_seed1_long] decision 1450000/1750000  test score 22.0  loss 0.0275  Q 3.93  eps 0.010  647 decisions/s
+[double_ram_seed1_long] decision 1500000/1750000  test score 20.4  loss 0.0264  Q 3.71  eps 0.010  671 decisions/s
+[double_ram_seed1_long] decision 1550000/1750000  test score 27.4  loss 0.0273  Q 3.90  eps 0.010  662 decisions/s
+[double_ram_seed1_long] decision 1600000/1750000  test score 27.6  loss 0.0295  Q 4.12  eps 0.010  676 decisions/s
+[double_ram_seed1_long] decision 1650000/1750000  test score 19.6  loss 0.0261  Q 3.80  eps 0.010  661 decisions/s
+[double_ram_seed1_long] decision 1700000/1750000  test score 24.8  loss 0.0283  Q 4.01  eps 0.010  633 decisions/s
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[double_ram_seed1_long] resuming from decision 1700000
+[double_ram_seed1_long] decision 1750000/1750000  test score 26.6  loss 0.0254  Q 3.79  eps 0.010  587 decisions/s
+[double_ram_seed1_long] done in 43.4 min
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+double_ram_seed1_long: score 24.0 +/- 4.1, homes 0, furthest row 4.80, overestimation 1.023, 0.10 ms/decision

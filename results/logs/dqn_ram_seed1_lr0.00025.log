@@ -1,0 +1,19 @@
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[dqn_ram_seed1_lr0.00025] decision 25000/250000  test score 6.6  loss 0.0265  Q 0.84  eps 0.010  1162 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 50000/250000  test score 11.2  loss 0.0536  Q 2.27  eps 0.010  766 decisions/s
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[dqn_ram_seed1_lr0.00025] resuming from decision 50000
+[dqn_ram_seed1_lr0.00025] decision 75000/250000  test score 11.8  loss 0.0827  Q 3.63  eps 0.010  763 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 100000/250000  test score 14.4  loss 0.0749  Q 4.10  eps 0.010  747 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 125000/250000  test score 12.8  loss 0.0771  Q 4.39  eps 0.010  719 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 150000/250000  test score 14.0  loss 0.0919  Q 5.16  eps 0.010  675 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 175000/250000  test score 14.8  loss 0.1028  Q 5.85  eps 0.010  735 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 200000/250000  test score 17.6  loss 0.1000  Q 6.25  eps 0.010  760 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 225000/250000  test score 13.6  loss 0.0761  Q 5.83  eps 0.010  717 decisions/s
+[dqn_ram_seed1_lr0.00025] decision 250000/250000  test score 13.0  loss 0.0630  Q 5.56  eps 0.010  696 decisions/s
+[dqn_ram_seed1_lr0.00025] done in 5.8 min
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+dqn_ram_seed1_lr0.00025: score 12.0 +/- 1.7, homes 0, furthest row 2.39, overestimation 4.322, 0.09 ms/decision

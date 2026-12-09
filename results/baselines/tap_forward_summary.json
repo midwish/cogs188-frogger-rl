@@ -1,0 +1,10 @@
+{
+  "agent": "tap_forward",
+  "games": 100,
+  "score_mean": 15.76,
+  "score_std": 1.477294825009551,
+  "homes_total": 0,
+  "furthest_row_mean": 3.151999999999999,
+  "decisions_mean": 208.33,
+  "eval_wall_seconds": 31.9
+}

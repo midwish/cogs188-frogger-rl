@@ -1,0 +1,16 @@
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+[double_pixels_seed1] decision 25000/250000  test score 8.2  loss 0.0184  Q 0.77  eps 0.010  170 decisions/s
+[double_pixels_seed1] decision 50000/250000  test score 13.2  loss 0.0240  Q 1.57  eps 0.010  109 decisions/s
+[double_pixels_seed1] decision 75000/250000  test score 10.2  loss 0.0221  Q 1.61  eps 0.010  105 decisions/s
+[double_pixels_seed1] decision 100000/250000  test score 13.6  loss 0.0209  Q 1.59  eps 0.010  105 decisions/s
+[double_pixels_seed1] decision 125000/250000  test score 11.2  loss 0.0236  Q 1.59  eps 0.010  106 decisions/s
+[double_pixels_seed1] decision 150000/250000  test score 18.0  loss 0.0235  Q 1.44  eps 0.010  95 decisions/s
+[double_pixels_seed1] decision 175000/250000  test score 12.6  loss 0.0295  Q 1.63  eps 0.010  106 decisions/s
+[double_pixels_seed1] decision 200000/250000  test score 20.4  loss 0.0373  Q 1.98  eps 0.010  101 decisions/s
+[double_pixels_seed1] decision 225000/250000  test score 20.8  loss 0.0457  Q 2.42  eps 0.010  102 decisions/s
+[double_pixels_seed1] decision 250000/250000  test score 16.2  loss 0.0551  Q 2.69  eps 0.010  97 decisions/s
+[double_pixels_seed1] done in 39.7 min
+A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
+[Powered by Stella]
+double_pixels_seed1: score 16.0 +/- 3.7, homes 0, furthest row 3.20, overestimation 1.172, 0.62 ms/decision

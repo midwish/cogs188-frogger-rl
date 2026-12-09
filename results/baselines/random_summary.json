@@ -1,0 +1,10 @@
+{
+  "agent": "random",
+  "games": 100,
+  "score_mean": 9.18,
+  "score_std": 1.8459685804476738,
+  "homes_total": 0,
+  "furthest_row_mean": 1.8360000000000003,
+  "decisions_mean": 280.48,
+  "eval_wall_seconds": 35.9
+}

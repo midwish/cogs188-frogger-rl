@@ -1,0 +1,18 @@
+{
+  "run": "dqn_ram_seed1_lr0.0005",
+  "algo": "dqn",
+  "obs": "ram",
+  "seed": 1,
+  "frames": 1000000,
+  "games": 100,
+  "epsilon": 0.05,
+  "score_mean": 16.46,
+  "score_std": 4.1747335244300325,
+  "homes_total": 0,
+  "furthest_row_mean": 3.2920000000000003,
+  "predicted_value_mean": 5.083679481515762,
+  "actual_return_mean": 1.4644838662607778,
+  "overestimation": 3.6191956152549847,
+  "latency_ms": 0.0830619726613023,
+  "eval_wall_seconds": 30.5
+}

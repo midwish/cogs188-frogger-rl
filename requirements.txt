@@ -1,0 +1,6 @@
+gymnasium==1.4.0
+ale-py==0.12.1
+torch==2.15.0
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
