@@ -1,0 +1,18 @@
+{
+  "run": "double_pixels_seed3",
+  "algo": "double",
+  "obs": "pixels",
+  "seed": 3,
+  "frames": 1000000,
+  "games": 100,
+  "epsilon": 0.05,
+  "score_mean": 17.21,
+  "score_std": 4.301848439915102,
+  "homes_total": 0,
+  "furthest_row_mean": 3.4419999999999997,
+  "predicted_value_mean": 3.4112900359508265,
+  "actual_return_mean": 2.071495164772803,
+  "overestimation": 1.3397948711780234,
+  "latency_ms": 0.6072204784370432,
+  "eval_wall_seconds": 49.9
+}

@@ -1,0 +1,18 @@
+{
+  "run": "dqn_pixels_seed1",
+  "algo": "dqn",
+  "obs": "pixels",
+  "seed": 1,
+  "frames": 1000000,
+  "games": 100,
+  "epsilon": 0.05,
+  "score_mean": 15.85,
+  "score_std": 4.14336819507994,
+  "homes_total": 0,
+  "furthest_row_mean": 3.1699999999999995,
+  "predicted_value_mean": 2.980385577855032,
+  "actual_return_mean": 1.7033577860942901,
+  "overestimation": 1.2770277917607418,
+  "latency_ms": 0.6280427268435248,
+  "eval_wall_seconds": 58.0
+}

@@ -1,0 +1,18 @@
+{
+  "run": "double_ram_seed1_long",
+  "algo": "double",
+  "obs": "ram",
+  "seed": 1,
+  "frames": 7000000,
+  "games": 100,
+  "epsilon": 0.05,
+  "score_mean": 24.01,
+  "score_std": 4.146070428731282,
+  "homes_total": 0,
+  "furthest_row_mean": 4.802,
+  "predicted_value_mean": 4.0484321702190815,
+  "actual_return_mean": 3.0252133838364004,
+  "overestimation": 1.0232187863826812,
+  "latency_ms": 0.1042525777327927,
+  "eval_wall_seconds": 29.8
+}
