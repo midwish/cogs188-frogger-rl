@@ -5,13 +5,13 @@ COGS 188 final project (Fall 2026), Mostafa Darwish.
 **Report:** [FinalProject_FroggerRL.pdf](FinalProject_FroggerRL.pdf) · notebook version: [FinalProject_FroggerRL.ipynb](FinalProject_FroggerRL.ipynb)
 
 I train DQN and Double DQN agents to play Atari Frogger (`ALE/Frogger-v5`) and compare two inputs: the game
-screen (pixels) and the console's 128 bytes of memory (RAM). Every agent gets the same small, fixed budget of
-1 million frames on a 2-core CPU, and is tested on 100 unseen games against a random agent and a script that hops
-forward nonstop. The RAM agents are then scaled up to the same CPU time as a pixel run.
+screen (pixels) and the console's 128 bytes of memory (RAM). Every agent gets the same small budget of 1 million
+frames on a 2-core CPU. Each one is then tested on 100 new games against a random agent and a script that keeps
+hopping forward. Finally, the RAM agents are scaled up to the CPU time of one pixel run.
 
 ## Results
 
-Test score = mean over 100 unseen test games per seed (epsilon = 0.05), 3 seeds per 1M-frame setup.
+Test score is the mean over 100 new test games per seed (epsilon = 0.05), with 3 seeds per 1M-frame setup.
 
 | Agent | Training frames | Test score | CPU minutes per run |
 |---|---|---|---|
@@ -24,10 +24,10 @@ Test score = mean over 100 unseen test games per seed (epsilon = 0.05), 3 seeds 
 | DQN, RAM (1 seed) | 7M | 22.1 | 40.1 |
 | Double DQN, RAM (1 seed) | 7M | 24.0 | 42.8 |
 
-- At an equal budget of 1M frames, no setup scored measurably higher than another (every 95% interval for a difference includes 0).
-- RAM agents were about 7 times cheaper per frame (5 vs 35-39 CPU minutes, 359 vs 1,765 MB) but less stable.
-- Double DQN cut value overestimation by about 40% for both inputs, without raising scores.
-- With the CPU time of one pixel run, RAM agents trained on 7M frames and scored 22-24, well above every pixel agent.
+- With the same 1M frames, no setup scored clearly higher than another (every 95% interval for a difference includes 0).
+- RAM agents were about 7 times cheaper to train (5 vs. 35-39 CPU minutes, 359 vs. 1,765 MB of memory) but less stable.
+- Double DQN cut value overestimation by about 40% for both inputs but did not raise scores.
+- With the CPU time of one pixel run, RAM agents trained on 7M frames and scored 22-24, beating every pixel agent.
 - No agent got a frog home in any test game.
 
 ## Repository layout
