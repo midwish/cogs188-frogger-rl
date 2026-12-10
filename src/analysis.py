@@ -73,6 +73,31 @@ def pick(runs, algo=None, obs=None, tag="", lr=None):
     return chosen
 
 
+def resample_mean(per_seed_scores, rng):
+    """
+    One bootstrap sample: pick training runs (seeds) at random with replacement, then pick
+    test games at random with replacement inside each chosen run, and return the average.
+    """
+    n_seeds = len(per_seed_scores)
+    total = 0.0
+    for k in range(n_seeds):
+        seed_index = rng.integers(0, n_seeds)
+        games = per_seed_scores[seed_index]
+        n_games = len(games)
+        game_indexes = rng.integers(0, n_games, n_games)
+        resampled_games = games[game_indexes]
+        total = total + resampled_games.mean()
+    return total / n_seeds
+
+
+def mean_of_seeds(per_seed_scores):
+    """Average test score of a setup: the mean of each seed's mean score."""
+    total = 0.0
+    for games in per_seed_scores:
+        total = total + games.mean()
+    return total / len(per_seed_scores)
+
+
 def hierarchical_bootstrap(per_seed_scores, n_boot=10000, rng_seed=0):
     """
     95% confidence interval for the mean test score of a setup.
@@ -81,35 +106,27 @@ def hierarchical_bootstrap(per_seed_scores, n_boot=10000, rng_seed=0):
     per_seed_scores: list of 1-D arrays (one array of game scores per seed).
     """
     rng = np.random.default_rng(rng_seed)
-    n_seeds = len(per_seed_scores)
-    means = np.zeros(n_boot)
+    sample_means = []
     for b in range(n_boot):
-        total = 0.0
-        for k in range(n_seeds):
-            chosen_seed = per_seed_scores[rng.integers(0, n_seeds)]
-            resampled = chosen_seed[rng.integers(0, len(chosen_seed), len(chosen_seed))]
-            total = total + resampled.mean()
-        means[b] = total / n_seeds
-    overall = float(np.mean([s.mean() for s in per_seed_scores]))
-    return overall, float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+        sample_means.append(resample_mean(per_seed_scores, rng))
+    overall = mean_of_seeds(per_seed_scores)
+    low = np.percentile(sample_means, 2.5)
+    high = np.percentile(sample_means, 97.5)
+    return float(overall), float(low), float(high)
 
 
 def bootstrap_difference(scores_a, scores_b, n_boot=10000, rng_seed=0):
     """95% CI for mean(A) - mean(B), resampling seeds then games within seeds for each setup."""
     rng = np.random.default_rng(rng_seed)
-    diffs = np.zeros(n_boot)
+    differences = []
     for b in range(n_boot):
-        values = []
-        for group in [scores_a, scores_b]:
-            total = 0.0
-            for k in range(len(group)):
-                chosen_seed = group[rng.integers(0, len(group))]
-                resampled = chosen_seed[rng.integers(0, len(chosen_seed), len(chosen_seed))]
-                total = total + resampled.mean()
-            values.append(total / len(group))
-        diffs[b] = values[0] - values[1]
-    observed = float(np.mean([s.mean() for s in scores_a]) - np.mean([s.mean() for s in scores_b]))
-    return observed, float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))
+        mean_a = resample_mean(scores_a, rng)
+        mean_b = resample_mean(scores_b, rng)
+        differences.append(mean_a - mean_b)
+    observed = mean_of_seeds(scores_a) - mean_of_seeds(scores_b)
+    low = np.percentile(differences, 2.5)
+    high = np.percentile(differences, 97.5)
+    return float(observed), float(low), float(high)
 
 
 def frames_to_threshold(games, threshold, window=20):
@@ -117,10 +134,15 @@ def frames_to_threshold(games, threshold, window=20):
     First training frame at which the average score of the last `window` training games
     reaches `threshold`. Returns None if it never does.
     """
-    rolling = games["score"].rolling(window).mean()
-    for i in range(len(rolling)):
-        if not np.isnan(rolling.iloc[i]) and rolling.iloc[i] >= threshold:
-            return int(games["frames"].iloc[i])
+    scores = games["score"].tolist()
+    frames = games["frames"].tolist()
+    for i in range(window - 1, len(scores)):
+        total = 0.0
+        for j in range(i - window + 1, i + 1):
+            total = total + scores[j]
+        average = total / window
+        if average >= threshold:
+            return int(frames[i])
     return None
 
 
@@ -132,11 +154,9 @@ def curve_on_grid(runs, x_column, grid):
     """
     rows = []
     for run in runs:
-        cp = run["checkpoints"]
-        x = cp[x_column].to_numpy(dtype=float)
-        y = cp["test_score_mean"].to_numpy(dtype=float)
-        x = np.concatenate([[0.0], x])
-        y = np.concatenate([[np.nan], y])
-        values = np.interp(grid, x[1:], y[1:], left=np.nan, right=np.nan)
+        checkpoints = run["checkpoints"]
+        x = checkpoints[x_column].to_numpy(dtype=float)
+        y = checkpoints["test_score_mean"].to_numpy(dtype=float)
+        values = np.interp(grid, x, y, left=np.nan, right=np.nan)
         rows.append(values)
     return np.array(rows)

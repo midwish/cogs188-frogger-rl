@@ -28,7 +28,7 @@ import torch
 from src.dqn_agent import DQNAgent
 from src.envs import N_ACTIONS, frog_row, make_env
 
-EVAL_FIRST_SEED = 100_000
+EVAL_FIRST_SEED = 100000
 EVAL_MAX_DECISIONS = 4500  # 5 minutes of play
 
 
@@ -121,14 +121,26 @@ def play_test_game(agent, env, seed, epsilon, gamma, policy=None):
             last_end = t
     valid = last_end + 1
 
+    # Average furthest row over the lives that finished (or the current life if none finished)
+    if len(furthest_rows) > 0:
+        furthest_row_mean = float(np.mean(furthest_rows))
+    else:
+        furthest_row_mean = float(furthest_this_life)
+
+    # Predicted values only exist when a network chose the actions
+    if agent is not None:
+        predicted_kept = predicted[:valid]
+    else:
+        predicted_kept = []
+
     result = {
         "seed": seed,
         "score": score,
         "decisions": decisions,
         "homes": homes,
-        "furthest_row_mean": float(np.mean(furthest_rows)) if len(furthest_rows) > 0 else float(furthest_this_life),
+        "furthest_row_mean": furthest_row_mean,
         "lives_finished": len(furthest_rows),
-        "predicted": predicted[:valid] if agent is not None else [],
+        "predicted": predicted_kept,
         "actual": actual[:valid],
         "latencies": latencies,
     }
@@ -168,8 +180,12 @@ def evaluate_run(run_dir, n_games=100, epsilon=0.05, device="cpu"):
                              g["lives_finished"]])
 
     scores = []
+    homes_total = 0
+    furthest_rows = []
     for g in games:
         scores.append(g["score"])
+        homes_total = homes_total + g["homes"]
+        furthest_rows.append(g["furthest_row_mean"])
     eval_summary = {
         "run": summary["run"],
         "algo": settings["algo"],
@@ -180,8 +196,8 @@ def evaluate_run(run_dir, n_games=100, epsilon=0.05, device="cpu"):
         "epsilon": epsilon,
         "score_mean": float(np.mean(scores)),
         "score_std": float(np.std(scores)),
-        "homes_total": int(sum(g["homes"] for g in games)),
-        "furthest_row_mean": float(np.mean([g["furthest_row_mean"] for g in games])),
+        "homes_total": int(homes_total),
+        "furthest_row_mean": float(np.mean(furthest_rows)),
         "predicted_value_mean": float(np.mean(all_predicted)),
         "actual_return_mean": float(np.mean(all_actual)),
         "overestimation": float(np.mean(all_predicted) - np.mean(all_actual)),
@@ -190,9 +206,9 @@ def evaluate_run(run_dir, n_games=100, epsilon=0.05, device="cpu"):
     }
     with open(os.path.join(run_dir, "eval_summary.json"), "w") as f:
         json.dump(eval_summary, f, indent=2)
-    print(f"{summary['run']}: score {eval_summary['score_mean']:.1f} +/- {eval_summary['score_std']:.1f}, "
-          f"homes {eval_summary['homes_total']}, furthest row {eval_summary['furthest_row_mean']:.2f}, "
-          f"overestimation {eval_summary['overestimation']:.3f}, {eval_summary['latency_ms']:.2f} ms/decision", flush=True)
+    print(summary["run"], "| score", round(eval_summary["score_mean"], 1), "+/-", round(eval_summary["score_std"], 1),
+          "| homes", eval_summary["homes_total"], "| furthest row", round(eval_summary["furthest_row_mean"], 2),
+          "| overestimation", round(eval_summary["overestimation"], 3))
     return eval_summary
 
 

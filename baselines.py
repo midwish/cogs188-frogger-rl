@@ -41,8 +41,9 @@ def main(n_games=100, out_dir="results/baselines"):
         start = time.time()
         games = []
         for game in range(n_games):
-            games.append(play_test_game(None, env, EVAL_FIRST_SEED + game, 0.0, 0.99, policy=function))
-        with open(os.path.join(out_dir, f"{name}_eval_games.csv"), "w", newline="") as f:
+            result = play_test_game(None, env, EVAL_FIRST_SEED + game, 0.0, 0.99, policy=function)
+            games.append(result)
+        with open(os.path.join(out_dir, name + "_eval_games.csv"), "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerow(["game", "seed", "score", "decisions", "homes", "furthest_row_mean", "lives_finished"])
             for i in range(len(games)):
@@ -50,23 +51,28 @@ def main(n_games=100, out_dir="results/baselines"):
                 writer.writerow([i, g["seed"], g["score"], g["decisions"], g["homes"],
                                  round(g["furthest_row_mean"], 3), g["lives_finished"]])
         scores = []
+        homes_total = 0
+        furthest_rows = []
+        decisions = []
         for g in games:
             scores.append(g["score"])
+            homes_total = homes_total + g["homes"]
+            furthest_rows.append(g["furthest_row_mean"])
+            decisions.append(g["decisions"])
         summary = {
             "agent": name,
             "games": n_games,
             "score_mean": float(np.mean(scores)),
             "score_std": float(np.std(scores)),
-            "homes_total": int(sum(g["homes"] for g in games)),
-            "furthest_row_mean": float(np.mean([g["furthest_row_mean"] for g in games])),
-            "decisions_mean": float(np.mean([g["decisions"] for g in games])),
+            "homes_total": int(homes_total),
+            "furthest_row_mean": float(np.mean(furthest_rows)),
+            "decisions_mean": float(np.mean(decisions)),
             "eval_wall_seconds": round(time.time() - start, 1),
         }
-        with open(os.path.join(out_dir, f"{name}_summary.json"), "w") as f:
+        with open(os.path.join(out_dir, name + "_summary.json"), "w") as f:
             json.dump(summary, f, indent=2)
-        print(f"{name}: score {summary['score_mean']:.1f} +/- {summary['score_std']:.1f}, "
-              f"homes {summary['homes_total']}, furthest row {summary['furthest_row_mean']:.2f}, "
-              f"{summary['decisions_mean']:.0f} decisions per game", flush=True)
+        print(name, "| score", round(summary["score_mean"], 1), "+/-", round(summary["score_std"], 1),
+              "| homes", summary["homes_total"], "| furthest row", round(summary["furthest_row_mean"], 2))
 
 
 if __name__ == "__main__":

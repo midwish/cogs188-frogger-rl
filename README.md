@@ -40,7 +40,7 @@ Test score is the mean over 100 new test games per seed (epsilon = 0.05), with 3
 | `src/networks.py` | pixel network from lecture 21-22 (Mnih et al. 2013) and the RAM network |
 | `src/dqn_agent.py` | DQN and Double DQN |
 | `src/analysis.py` | loading results, bootstrap confidence intervals |
-| `train.py` | trains one run; saves its state at every checkpoint so interrupted runs resume |
+| `train.py` | trains one run and saves its logs and final network |
 | `evaluate.py` | 100-game test of a trained agent (score, rows reached, frogs home, overestimation, latency) |
 | `baselines.py` | random and tap-forward benchmarks on the same 100 test games |
 | `run_queue.sh` | every run in the report, split across two workers |

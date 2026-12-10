@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs one worker's share of the experiments in the report (two workers ran side by side on a 2-core CPU).
 # Afterwards run `python baselines.py` for the benchmark agents.
-# Safe to re-run: finished runs are skipped and interrupted runs resume from their last checkpoint.
+# Safe to re-run: runs that already finished are skipped.
 # Usage: bash run_queue.sh A    or    bash run_queue.sh B
 cd "$(dirname "$0")"
 mkdir -p results/logs
